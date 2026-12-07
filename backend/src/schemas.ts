@@ -201,3 +201,46 @@ export const criarEncomendaSchema = z.object({
 export const listarEncomendasQuerySchema = z.object({
   status: z.enum(STATUS_ENCOMENDA).optional(),
 });
+
+// ---------- financeiro ----------
+const competenciaSchema = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Mês de referência inválido (use AAAA-MM)");
+const valorReaisSchema = z.coerce.number().positive("O valor precisa ser maior que zero").max(100000, "Valor alto demais");
+
+export const gerarCobrancasSchema = z.object({
+  competencia: competenciaSchema,
+  descricao: z.string().trim().min(3, "Descreva a cobrança").max(80).default("Taxa condominial"),
+  valor: valorReaisSchema,
+  vencimento: dataSchema,
+});
+
+export const criarCobrancaSchema = gerarCobrancasSchema.extend({
+  apartamento: z.string().trim().min(1, "Informe o apartamento").max(20),
+});
+
+export const atualizarCobrancaSchema = z
+  .object({ descricao: z.string().trim().min(3).max(80), valor: valorReaisSchema, vencimento: dataSchema })
+  .partial()
+  .refine((d) => Object.keys(d).length > 0, "Envie ao menos um campo");
+
+export const listarCobrancasQuerySchema = z.object({
+  competencia: competenciaSchema.optional(),
+});
+
+export const informarPagamentoSchema = z.object({
+  identificacao: z.string().trim().max(120).optional(),
+});
+
+export const baixaManualSchema = z.object({
+  metodo: z.enum(["pix", "dinheiro", "transferencia"]),
+  identificacao: z.string().trim().max(120).optional(),
+});
+
+export const conferirPagamentoSchema = z.discriminatedUnion("acao", [
+  z.object({ acao: z.literal("confirmar") }),
+  z.object({ acao: z.literal("recusar"), motivo: z.string().trim().min(3, "Explique o motivo da recusa").max(300) }),
+]);
+
+// ---------- ocorrências parecidas (IA local) ----------
+export const parecidasSchema = z.object({
+  texto: z.string().trim().min(5, "Descreva a ocorrência (mín. 5 caracteres)").max(2000),
+});

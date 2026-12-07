@@ -963,3 +963,150 @@ select:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- financeiro ---------- */
+.indicador-valor--dinheiro {
+  font-size: 1.6rem;
+}
+.campo--inline {
+  min-width: 12rem;
+}
+.grade-financeiro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.campo-tabela {
+  width: 7.5rem;
+  padding: 6px 8px;
+}
+.sts[data-s='cancelada'] {
+  text-decoration: line-through;
+}
+.painel-conferir {
+  margin-top: 32px;
+  padding: 20px 24px;
+  border: 1px solid var(--sun);
+  border-left-width: 4px;
+  border-radius: var(--r-md);
+  background: var(--sun-soft);
+}
+.lista-conferir,
+.lista-cobrancas,
+.lista-parecidas {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.lista-conferir li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--r-sm);
+}
+.lista-conferir .ajuda {
+  margin: 4px 0 0;
+}
+.lista-cobrancas {
+  gap: 16px;
+}
+.cartao-cobranca {
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.cartao-cobranca[data-situacao='vencida'] {
+  border-left: 4px solid var(--erro);
+}
+.cobranca-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.cobranca-topo h3 {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+}
+.cobranca-valor {
+  margin: 12px 0 0;
+  font-family: var(--font-titulo);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.pix {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.pix textarea {
+  width: 100%;
+  margin-top: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+  resize: none;
+}
+
+/* ---------- ocorrências parecidas (IA local) ---------- */
+.parecidas {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--brand);
+  border-left-width: 4px;
+  border-radius: var(--r-md);
+  background: var(--brand-soft);
+}
+.parecidas h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-titulo);
+  font-size: 1.3rem;
+}
+.parecidas--gaveta {
+  margin-top: 16px;
+  padding: 14px 16px;
+}
+.lista-parecidas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-radius: var(--r-sm);
+}
+.lista-parecidas .ajuda {
+  margin: 4px 0 0;
+}
+.similaridade {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: var(--r-sm);
+  background: var(--brand);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ia-local {
+  margin-top: 12px;
+}
+.link-parecida {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}

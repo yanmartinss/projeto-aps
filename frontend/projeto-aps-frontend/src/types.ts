@@ -221,3 +221,97 @@ export interface Encomenda {
   /** Só vem na resposta de quem registra: quantos moradores cadastrados há nesse apartamento. */
   moradoresNoApartamento?: number
 }
+
+// ---------- financeiro ----------
+export type SituacaoCobranca = 'aberta' | 'vencida' | 'paga' | 'cancelada'
+export type MetodoPagamento = 'pix' | 'dinheiro' | 'transferencia'
+export type StatusPagamento = 'informado' | 'confirmado' | 'recusado'
+
+export const SITUACAO_COBRANCA: Record<SituacaoCobranca, string> = {
+  aberta: 'Em aberto',
+  vencida: 'Vencida',
+  paga: 'Paga',
+  cancelada: 'Cancelada',
+}
+
+export const METODOS_PAGAMENTO: Record<MetodoPagamento, string> = {
+  pix: 'Pix',
+  dinheiro: 'Dinheiro',
+  transferencia: 'Transferência',
+}
+
+export interface Pagamento {
+  id: number
+  metodo: MetodoPagamento
+  valorCentavos: number
+  identificacao: string | null
+  status: StatusPagamento
+  motivoRecusa: string | null
+  criadoEm: string
+  conferidoEm: string | null
+  usuario: { id: number; nome: string; apartamento: string | null }
+  conferidoPor?: { id: number; nome: string } | null
+}
+
+export interface Cobranca {
+  id: number
+  apartamento: string
+  apartamentoChave: string
+  competencia: string
+  descricao: string
+  valorCentavos: number
+  vencimento: string
+  status: 'aberta' | 'paga' | 'cancelada'
+  situacao: SituacaoCobranca
+  pagaEm: string | null
+  criadaPor: { id: number; nome: string }
+  pagamentos: Pagamento[]
+}
+
+export interface ResumoFinanceiro {
+  totalCentavos: number
+  recebidoCentavos: number
+  emAbertoCentavos: number
+  vencidoCentavos: number
+  quantidade: number
+  pagas: number
+  vencidas: number
+}
+
+export interface PagamentoParaConferir extends Pagamento {
+  cobranca: { id: number; apartamento: string; competencia: string; descricao: string; valorCentavos: number }
+}
+
+export interface PainelFinanceiro {
+  competencia: string
+  itens: Cobranca[]
+  resumo: ResumoFinanceiro
+  paraConferir: PagamentoParaConferir[]
+  apartamentosComMorador: number
+}
+
+export interface PixCobranca {
+  copiaECola: string
+  chave: string
+  recebedor: string
+  valorCentavos: number
+  demonstracao: boolean
+}
+
+// ---------- ocorrências parecidas (IA local) ----------
+export interface OcorrenciaParecida {
+  id: number
+  resumo: string
+  categoria: Categoria | null
+  urgencia: Urgencia | null
+  status: Status
+  criadaEm: string
+  similaridade: number
+}
+
+export interface ResultadoParecidas {
+  itens: OcorrenciaParecida[]
+  modelo: string
+  limiar: number
+  comparadas: number
+}

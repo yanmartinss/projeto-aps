@@ -20,6 +20,8 @@ import { ReservasSindico } from './views/ReservasSindico'
 import { ResumoTurno } from './views/ResumoTurno'
 import { TarefasSindico } from './views/TarefasSindico'
 import { Usuarios } from './views/Usuarios'
+import { FinanceiroMorador } from './views/FinanceiroMorador'
+import { FinanceiroSindico } from './views/FinanceiroSindico'
 import type { Perfil, Usuario } from './types'
 
 
@@ -32,6 +34,7 @@ const MENUS: Record<Perfil, ItemMenu[]> = {
     { id: 'comunicados', rotulo: 'Comunicados', icone: 'comunicado', grupo: 'Operação' },
     { id: 'turno', rotulo: 'Passagem de turno', icone: 'relogio', grupo: 'Operação' },
     { id: 'assistente', rotulo: 'Assistente', icone: 'conversa', grupo: 'Operação' },
+    { id: 'financeiro', rotulo: 'Financeiro', icone: 'dinheiro', grupo: 'Administração' },
     { id: 'regimento', rotulo: 'Regimento', icone: 'livro', grupo: 'Administração' },
     { id: 'usuarios', rotulo: 'Usuários', icone: 'usuarios', grupo: 'Administração' },
   ],
@@ -41,6 +44,7 @@ const MENUS: Record<Perfil, ItemMenu[]> = {
     { id: 'minhas', rotulo: 'Minhas ocorrências', icone: 'lista' },
     { id: 'reservas', rotulo: 'Reservas', icone: 'calendario' },
     { id: 'encomendas', rotulo: 'Encomendas', icone: 'pacote' },
+    { id: 'financeiro', rotulo: 'Pagamentos', icone: 'dinheiro' },
     { id: 'assistente', rotulo: 'Assistente', icone: 'conversa' },
   ],
   funcionario: [
@@ -165,6 +169,7 @@ export default function App() {
       {telaAtual === 'regimento' && <Regimento />}
       {telaAtual === 'usuarios' && <Usuarios meuId={usuario.id} />}
       {telaAtual === 'assistente' && <Assistente />}
+      {telaAtual === 'financeiro' && (souSindico ? <FinanceiroSindico /> : <FinanceiroMorador apartamento={usuario.apartamento ?? ''} />)}
     </Casca>
   )
 }

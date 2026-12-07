@@ -73,7 +73,7 @@ function criarGeminiEmbedder(): Embedder {
   };
 }
 
-function criarOllamaEmbedder(): Embedder {
+export function criarOllamaEmbedder(): Embedder {
   const url = process.env.OLLAMA_URL ?? "http://localhost:11434";
   const modelo = process.env.OLLAMA_EMBEDDING_MODEL ?? "bge-m3";
   const timeoutMs = Number(process.env.OLLAMA_TIMEOUT_MS ?? 120000);

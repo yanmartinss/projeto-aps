@@ -1,4 +1,9 @@
 import type {
+  Cobranca,
+  MetodoPagamento,
+  PainelFinanceiro,
+  PixCobranca,
+  ResultadoParecidas,
   Area,
   Categoria,
   CategoriaComunicado,
@@ -336,5 +341,54 @@ export const apiEncomendas = {
   },
   apagar(id: number) {
     return pedir<Record<string, never>>(`/encomendas/${id}`, { method: 'DELETE' })
+  },
+}
+
+export const apiFinanceiro = {
+  /** Painel do síndico: cobranças do mês, totais e pagamentos para conferir. */
+  painel(competencia?: string) {
+    return pedir<PainelFinanceiro>(`/financeiro/cobrancas${competencia ? `?competencia=${competencia}` : ''}`)
+  },
+  gerar(dados: { competencia: string; descricao: string; valor: number; vencimento: string }) {
+    return pedir<{ criadas: number; jaExistiam: number; competencia: string }>('/financeiro/cobrancas/gerar', {
+      method: 'POST',
+      body: JSON.stringify(dados),
+    })
+  },
+  criar(dados: { apartamento: string; competencia: string; descricao: string; valor: number; vencimento: string }) {
+    return pedir<Cobranca>('/financeiro/cobrancas', { method: 'POST', body: JSON.stringify(dados) })
+  },
+  atualizar(id: number, dados: Partial<{ descricao: string; valor: number; vencimento: string }>) {
+    return pedir<Cobranca>(`/financeiro/cobrancas/${id}`, { method: 'PATCH', body: JSON.stringify(dados) })
+  },
+  excluir(id: number) {
+    return pedir<Record<string, never>>(`/financeiro/cobrancas/${id}`, { method: 'DELETE' })
+  },
+  darBaixa(id: number, metodo: MetodoPagamento, identificacao?: string) {
+    return pedir<Cobranca>(`/financeiro/cobrancas/${id}/baixa`, { method: 'POST', body: JSON.stringify({ metodo, identificacao }) })
+  },
+  conferir(pagamentoId: number, acao: { acao: 'confirmar' } | { acao: 'recusar'; motivo: string }) {
+    return pedir<Cobranca>(`/financeiro/pagamentos/${pagamentoId}/conferir`, { method: 'POST', body: JSON.stringify(acao) })
+  },
+  /** Morador: cobranças do próprio apartamento. */
+  minhas() {
+    return pedir<{ itens: Cobranca[]; pix: { recebedor: string; demonstracao: boolean } | null }>('/financeiro/minhas')
+  },
+  pix(id: number) {
+    return pedir<PixCobranca>(`/financeiro/cobrancas/${id}/pix`)
+  },
+  informarPagamento(id: number, identificacao?: string) {
+    return pedir<Cobranca>(`/financeiro/cobrancas/${id}/pagamentos`, { method: 'POST', body: JSON.stringify({ identificacao }) })
+  },
+}
+
+export const apiParecidas = {
+  /** Antes de registrar: ocorrências em aberto parecidas com o texto (IA local, no servidor). */
+  doTexto(texto: string) {
+    return pedir<ResultadoParecidas>('/ocorrencias/parecidas', { method: 'POST', body: JSON.stringify({ texto }) })
+  },
+  /** Síndico: possíveis duplicadas de uma ocorrência. */
+  daOcorrencia(id: number) {
+    return pedir<ResultadoParecidas>(`/ocorrencias/${id}/parecidas`)
   },
 }

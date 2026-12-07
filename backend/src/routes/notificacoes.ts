@@ -30,6 +30,8 @@ notificacoesRouter.get("/", async (req, res) => {
       prisma.tarefa.count({ where: { status: { not: "concluida" }, prazo: { lt: agora } } }),
       prisma.usuario.count({ where: { senhaSolicitadaEm: { not: null }, ativo: true } }),
     ]);
+    const paraConferir = await prisma.pagamento.count({ where: { status: "informado" } });
+    add("financeiro", paraConferir, `${plural(paraConferir, "pagamento aguarda", "pagamentos aguardam")} sua conferência`);
     add("usuarios", pedidosSenha, `${plural(pedidosSenha, "pedido de nova senha", "pedidos de nova senha")}`);
     add("ocorrencias", urgentes, `${plural(urgentes, "ocorrência urgente", "ocorrências urgentes")} em aberto`);
     add("reservas", pendentes, `${plural(pendentes, "reserva aguarda", "reservas aguardam")} sua resposta`);
@@ -50,6 +52,17 @@ notificacoesRouter.get("/", async (req, res) => {
       prisma.ocorrencia.count({ where: { autorId: eu.id, status: "resolvida", resolvidaEm: { gte: tresDias } } }),
       eu.apartamento ? prisma.encomenda.count({ where: { apartamentoChave: normalizarApartamento(eu.apartamento), status: "aguardando" } }) : 0,
     ]);
+    const emSeteDias = new Date(agora.getTime() + 7 * 86_400_000);
+    const [vencidas, aVencer] = eu.apartamento
+      ? await Promise.all([
+          prisma.cobranca.count({ where: { apartamentoChave: normalizarApartamento(eu.apartamento), status: "aberta", vencimento: { lt: agora } } }),
+          prisma.cobranca.count({
+            where: { apartamentoChave: normalizarApartamento(eu.apartamento), status: "aberta", vencimento: { gte: agora, lte: emSeteDias } },
+          }),
+        ])
+      : [0, 0];
+    add("financeiro", vencidas, `${plural(vencidas, "cobrança vencida", "cobranças vencidas")}`);
+    add("financeiro", aVencer, `${plural(aVencer, "cobrança vence", "cobranças vencem")} nos próximos 7 dias`);
     add("encomendas", encomendas, `${plural(encomendas, "encomenda aguarda", "encomendas aguardam")} retirada na portaria`);
     add("reservas", decididas, `${plural(decididas, "reserva foi respondida", "reservas foram respondidas")} pelo síndico`);
     add("minhas", resolvidas, `${plural(resolvidas, "ocorrência foi resolvida", "ocorrências foram resolvidas")}`);

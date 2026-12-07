@@ -92,6 +92,19 @@ const DESENHOS: Record<string, ReactNode> = {
       <path d="m8 12 3 3 5-6" />
     </>
   ),
+  dinheiro: (
+    <>
+      <rect x="3" y="6" width="18" height="12" rx="2" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="M7 9.5v5M17 9.5v5" />
+    </>
+  ),
+  similar: (
+    <>
+      <rect x="4" y="4" width="11" height="11" rx="2" />
+      <path d="M9 20h9a2 2 0 0 0 2-2V9" />
+    </>
+  ),
 }
 
 export type NomeIcone = keyof typeof DESENHOS

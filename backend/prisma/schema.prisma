@@ -75,6 +75,9 @@ model Ocorrencia {
   resolvidaEm   DateTime? // preenchida ao entrar em "resolvida" e apagada se for reaberta
   comentarios   ComentarioOcorrencia[]
   classificada  Boolean                @default(false) // false = IA falhou/não rodou
+  // Vetor do texto gerado pela IA local (Ollama), para achar ocorrências parecidas. Só compara vetores do mesmo modelo.
+  embedding       Bytes?
+  embeddingModelo String?
   criadaEm      DateTime               @default(now())
   atualizadaEm  DateTime               @updatedAt
 }
@@ -99,6 +102,9 @@ model Usuario {
   tarefasCriadas Tarefa[]               @relation("TarefaCriadaPor")
   reservas       Reserva[]
   encomendasRegistradas Encomenda[] @relation("EncomendaRegistradaPor")
+  cobrancasCriadas      Cobranca[]  @relation("CobrancaCriadaPor")
+  pagamentos            Pagamento[] @relation("PagamentoDoUsuario")
+  pagamentosConferidos  Pagamento[] @relation("PagamentoConferidoPor")
 }
 
 // Conversa de cada ocorrência (síndico, autor e funcionário responsável). Lista simples, sem edição.
@@ -161,4 +167,49 @@ model Encomenda {
 
   @@index([apartamentoChave, status])
   @@index([status, recebidaEm])
+}
+
+// Cobrança do condomínio para um apartamento (taxa do mês, multa, rateio...). Valor em centavos.
+// status: aberta | paga | cancelada. "Vencida" não é guardado: é uma cobrança aberta com o vencimento no passado.
+model Cobranca {
+  id               Int         @id @default(autoincrement())
+  apartamento      String // como o síndico digitou (ex.: "304 B")
+  apartamentoChave String // normalizado ("304b"), para achar os moradores do apartamento
+  competencia      String // mês de referência, "2026-12"
+  descricao        String // ex.: "Taxa condominial"
+  valorCentavos    Int
+  vencimento       DateTime // fim do dia do vencimento, no fuso de Brasília
+  status           String      @default("aberta")
+  pagaEm           DateTime?
+  criadaPorId      Int
+  criadaPor        Usuario     @relation("CobrancaCriadaPor", fields: [criadaPorId], references: [id])
+  pagamentos       Pagamento[]
+  criadaEm         DateTime    @default(now())
+  atualizadaEm     DateTime    @updatedAt
+
+  @@unique([apartamentoChave, competencia, descricao])
+  @@index([status, vencimento])
+}
+
+// Pagamento de uma cobrança. O morador informa que pagou (Pix) e o síndico confere; o síndico também
+// pode dar baixa direto (dinheiro, transferência). metodo: pix | dinheiro | transferencia.
+// status: informado | confirmado | recusado
+model Pagamento {
+  id             Int       @id @default(autoincrement())
+  cobrancaId     Int
+  cobranca       Cobranca  @relation(fields: [cobrancaId], references: [id])
+  usuarioId      Int // quem pagou (morador) ou quem deu a baixa (síndico)
+  usuario        Usuario   @relation("PagamentoDoUsuario", fields: [usuarioId], references: [id])
+  metodo         String
+  valorCentavos  Int
+  identificacao  String? // ID da transação Pix ou observação informada
+  status         String    @default("informado")
+  motivoRecusa   String?
+  conferidoPorId Int?
+  conferidoPor   Usuario?  @relation("PagamentoConferidoPor", fields: [conferidoPorId], references: [id])
+  conferidoEm    DateTime?
+  criadoEm       DateTime  @default(now())
+
+  @@index([cobrancaId])
+  @@index([status])
 }

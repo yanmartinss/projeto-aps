@@ -250,7 +250,7 @@ export function Ocorrencias({ meuId, aberto, aoAbrir }: { meuId: number; aberto:
       )}
 
       {aberto !== null && (
-        <DetalheOcorrencia id={aberto} modo="sindico" meuId={meuId} aoFechar={() => aoAbrir(null)} aoAlterar={recarregar} />
+        <DetalheOcorrencia id={aberto} modo="sindico" meuId={meuId} aoFechar={() => aoAbrir(null)} aoAlterar={recarregar} aoAbrirOutra={aoAbrir} />
       )}
     </section>
   )

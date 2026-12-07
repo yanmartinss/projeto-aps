@@ -94,3 +94,24 @@ export function brParaDataHora(br: string): Date | null {
   const [a, mes, dia] = iso.split('-').map(Number)
   return new Date(a, mes - 1, dia, h, min)
 }
+
+/** 45000 -> "R$ 450,00". */
+export function reais(centavos: number): string {
+  return (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+}
+
+/** "2026-12" -> "dezembro de 2026". */
+export function mesPorExtenso(competencia: string): string {
+  const [ano, mes] = competencia.split('-').map(Number)
+  return new Date(Date.UTC(ano, mes - 1, 15)).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+}
+
+/** Data (só o dia) de um instante, no fuso de Brasília, em "dd/mm/aaaa". */
+export function diaBR(iso: string): string {
+  return new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+}
+
+/** Instante -> "AAAA-MM-DD" no fuso de Brasília (para preencher o campo de data ao editar). */
+export function diaIso(iso: string): string {
+  return new Date(iso).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' })
+}

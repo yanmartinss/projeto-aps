@@ -8,6 +8,7 @@ import { buscaRouter } from "./routes/busca.js";
 import { comunicadosRouter } from "./routes/comunicados.js";
 import { dashboardRouter } from "./routes/dashboard.js";
 import { encomendasRouter } from "./routes/encomendas.js";
+import { financeiroRouter } from "./routes/financeiro.js";
 import { notificacoesRouter } from "./routes/notificacoes.js";
 import { tarefasRouter } from "./routes/tarefas.js";
 import { ocorrenciasRouter } from "./routes/ocorrencias.js";
@@ -35,6 +36,7 @@ app.use("/busca", autenticar, buscaRouter);
 app.use("/tarefas", autenticar, tarefasRouter);
 app.use("/notificacoes", autenticar, notificacoesRouter);
 app.use("/encomendas", autenticar, encomendasRouter);
+app.use("/financeiro", autenticar, financeiroRouter);
 
 const tratarErros: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof ZodError) {

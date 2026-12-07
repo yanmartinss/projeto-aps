@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { api, apiUsuarios } from '../api'
+import { api, apiParecidas, apiUsuarios } from '../api'
 import { dataHora, haQuanto } from '../format'
 import {
   CATEGORIAS,
@@ -8,6 +8,7 @@ import {
   URGENCIAS,
   type Categoria,
   type OcorrenciaDetalhe,
+  type ResultadoParecidas,
   type Status,
   type Urgencia as TUrgencia,
 } from '../types'
@@ -21,9 +22,15 @@ interface Props {
   meuId: number
   aoFechar: () => void
   aoAlterar: () => void
+  /** Síndico: abre outra ocorrência no painel (ex.: uma possível duplicada). */
+  aoAbrirOutra?: (id: number) => void
 }
 
-export function DetalheOcorrencia({ id, modo, meuId, aoFechar, aoAlterar }: Props) {
+export function DetalheOcorrencia({ id, modo, meuId, aoFechar, aoAlterar, aoAbrirOutra }: Props) {
+  // Guardado junto com o id: ao trocar de ocorrência, o resultado anterior deixa de valer sem precisar limpar.
+  const [busca, setBusca] = useState<{ id: number; r: ResultadoParecidas | null } | null>(null)
+  const parecidas = busca?.id === id ? busca.r : null
+  const parecidasErro = busca?.id === id && busca.r === null
   const [d, setD] = useState<OcorrenciaDetalhe | null>(null)
   const [erro, setErro] = useState<string | null>(null)
   const [aviso, setAviso] = useState<string | null>(null)
@@ -63,6 +70,23 @@ export function DetalheOcorrencia({ id, modo, meuId, aoFechar, aoAlterar }: Prop
       cancelado = true
     }
   }, [id, aplicar])
+
+  // Possíveis duplicadas, pela IA local (Ollama). Se ela estiver fora do ar, a seção só some.
+  useEffect(() => {
+    if (modo !== 'sindico') return
+    let cancelado = false
+    apiParecidas
+      .daOcorrencia(id)
+      .then((r) => {
+        if (!cancelado) setBusca({ id, r })
+      })
+      .catch(() => {
+        if (!cancelado) setBusca({ id, r: null })
+      })
+    return () => {
+      cancelado = true
+    }
+  }, [id, modo])
 
   useEffect(() => {
     if (modo !== 'sindico') return
@@ -189,6 +213,28 @@ export function DetalheOcorrencia({ id, modo, meuId, aoFechar, aoAlterar }: Prop
               <span className="rotulo">Descrição do chamado</span>
               <p>{d.texto}</p>
             </div>
+
+            {modo === 'sindico' && (parecidas?.itens.length || parecidasErro) ? (
+              <section aria-labelledby="t-dup" className="parecidas parecidas--gaveta">
+                <h3 className="rotulo" id="t-dup">
+                  Possíveis duplicadas (IA local)
+                </h3>
+                {parecidasErro ? (
+                  <p className="ajuda">A IA local está fora do ar agora; não foi possível procurar duplicadas.</p>
+                ) : (
+                  <ul className="lista-parecidas">
+                    {parecidas!.itens.map((p) => (
+                      <li key={p.id}>
+                        <button type="button" className="link-parecida" onClick={() => aoAbrirOutra?.(p.id)}>
+                          #{String(p.id).padStart(4, '0')} {p.resumo}
+                        </button>
+                        <span className="similaridade">{Math.round(p.similaridade * 100)}% parecido</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ) : null}
 
             <section aria-label="Conversa" className="conversa">
               <h3 className="rotulo">

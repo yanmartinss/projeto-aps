@@ -4,6 +4,7 @@ import { exigirPerfil, usuarioDaRequisicao, type UsuarioAutenticado } from "../a
 import { ErroHttp } from "../erros.js";
 import { classificar } from "../ia/servico.js";
 import { inicioDoMes } from "../reservas/tempo.js";
+import { buscarParecidasComTexto, buscarParecidasDe, indexarOcorrencia } from "../ocorrencias/parecidas.js";
 import {
   STATUS_ENCERRADOS,
   atualizarOcorrenciaSchema,
@@ -12,6 +13,7 @@ import {
   criarOcorrenciaSchema,
   idParamSchema,
   listarQuerySchema,
+  parecidasSchema,
 } from "../schemas.js";
 
 export const ocorrenciasRouter = Router();
@@ -49,7 +51,24 @@ ocorrenciasRouter.post("/", exigirPerfil("morador", "funcionario"), async (req, 
       classificada: classificacao !== undefined,
     },
   });
+  // O vetor para "ocorrências parecidas" é gerado em segundo plano pela IA local; não atrasa a resposta.
+  void indexarOcorrencia(ocorrencia.id, texto);
   res.status(201).json(ocorrencia);
+});
+
+/**
+ * Antes de registrar: já existe ocorrência em aberto parecida com este texto? Usa só a IA local
+ * (Ollama), sem enviar o texto para serviço online. Mostra o resumo, nunca quem registrou.
+ */
+ocorrenciasRouter.post("/parecidas", exigirPerfil("morador", "funcionario"), async (req, res) => {
+  const { texto } = parecidasSchema.parse(req.body);
+  res.json(await buscarParecidasComTexto(texto));
+});
+
+/** Para o síndico: possíveis duplicadas desta ocorrência entre as que estão em aberto. */
+ocorrenciasRouter.get("/:id/parecidas", exigirPerfil("sindico"), async (req, res) => {
+  const { id } = idParamSchema.parse(req.params);
+  res.json(await buscarParecidasDe(id));
 });
 
 // Kanban e indicadores: só o síndico.
