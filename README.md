@@ -55,3 +55,6 @@ Entre com o e-mail e a senha do síndico que você colocou no `.env`. Para testa
 **Reservas:** a reserva é do dia inteiro (8h às 22h), só a partir do dia seguinte e até 3 meses à frente. O morador escolhe a área e a data (dd/mm/aaaa); não há escolha de horário.
 
 **Encomendas:** a portaria (funcionário ou síndico) registra a encomenda que chegou com o número do apartamento. O morador desse apartamento vê o aviso no sino e no Início, e a tela Encomendas lista o que está esperando e o que já foi retirado. A portaria marca como retirada quando o morador busca.
+
+## Protótipos (Sprint 2)
+Telas, fluxo de navegação e escolhas de design em [`docs/prototipos`](docs/prototipos/README.md) (também em [PDF](docs/prototipos/prototipos-sprint2.pdf)).
