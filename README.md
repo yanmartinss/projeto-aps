@@ -58,3 +58,6 @@ Entre com o e-mail e a senha do síndico que você colocou no `.env`. Para testa
 
 ## Protótipos (Sprint 2)
 Telas, fluxo de navegação e escolhas de design em [`docs/prototipos`](docs/prototipos/README.md) (também em [PDF](docs/prototipos/prototipos-sprint2.pdf)).
+
+## Requisitos (Sprint 3)
+Documento de Requisitos Ágeis (visão, personas, user stories, backlog MoSCoW, riscos e modelo do banco) em [`docs/requisitos`](docs/requisitos/documento-de-requisitos.md) (também em [PDF](docs/requisitos/documento-de-requisitos.pdf)).
