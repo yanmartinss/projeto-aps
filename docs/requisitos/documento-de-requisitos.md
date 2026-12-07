@@ -3,7 +3,7 @@
 **Sprint 3** · Entregável oficial do projeto, base para protótipo, implementação e testes.
 Sistema: Portal do Condomínio (Residencial Vista Verde) · Repositório: `projeto-aps`.
 
-**Sumário:** [1. Visão do Produto](#1-visão-do-produto) · [2. Personas](#2-personas) · [3. Estrutura de Requisitos](#3-estrutura-de-requisitos) · [4. User Stories](#4-user-stories) · [5. Product Backlog Prioritário](#5-product-backlog-prioritário-moscow) · [6. Análise de Riscos e Desafios](#6-análise-de-riscos-e-desafios) · [7. Modelagem do Banco](#7-modelagem-do-banco-de-dados)
+**Sumário:** [1. Visão do Produto](#1-visão-do-produto) · [2. Personas](#2-personas) · [3. Estrutura de Requisitos](#3-estrutura-de-requisitos) · [4. User Stories](#4-user-stories) · [5. Product Backlog Prioritário](#5-product-backlog-prioritário-moscow) · [6. Análise de Riscos e Desafios](#6-análise-de-riscos-e-desafios) · [7. Modelagem do Banco](#7-modelagem-do-banco-de-dados) · [8. Rastreabilidade](#8-rastreabilidade-user-stories--issues-do-github)
 
 ---
 
@@ -22,7 +22,7 @@ Um portal web para moradores, funcionários e síndico de um condomínio residen
 | **Público-alvo** | Moradores, funcionários (portaria e zeladoria) e síndico de condomínios residenciais de pequeno e médio porte. |
 | **Problema** | A comunicação do condomínio está espalhada em WhatsApp, papel e conversas de corredor: pedidos se perdem, ninguém sabe o andamento, reservas entram em conflito e todas as dúvidas caem no síndico. |
 | **Solução** | Um só sistema com uma tela para cada perfil, histórico de tudo e IA que faz o trabalho repetitivo: classificar chamados, resumir o dia, rascunhar avisos e responder dúvidas do regimento. |
-| **Benefício esperado** | Menos mensagens perdidas e respostas mais rápidas, transparência para o morador, passagem de turno sem informação perdida, menos trabalho manual para o síndico e, numa próxima fase, pagamento do condomínio pelo próprio portal. |
+| **Benefício esperado** | Menos mensagens perdidas e respostas mais rápidas, transparência para o morador, passagem de turno sem informação perdida, menos trabalho manual para o síndico e pagamento do condomínio pelo próprio portal. |
 
 **Alcançável e relevante:** a pilha (React, Node.js, PostgreSQL, API do Gemini com Ollama de reserva) já foi validada nos protótipos da Sprint 2, e o problema foi levantado com base na rotina real de um condomínio.
 
@@ -74,6 +74,7 @@ flowchart LR
   E6 --> F62[Assistente do regimento] --> US25[US-25 Enviar regimento] & US21[US-21 Resposta com fonte]
   E6 --> F63[Apoio ao síndico] --> US15[US-15 Rascunho de comunicado] & US22[US-22 Resumo verificado] & US23[US-23 Busca explicada]
   E6 --> F64[Confiabilidade] --> US24[US-24 Plano B sem IA]
+  E6 --> F65[IA local] --> US31[US-31 Ocorrências parecidas]
   E7 --> F71[Cobrança] --> US27[US-27 Gerar cobranças] & US26[US-26 Pagar condomínio]
   E8 --> F81[Protótipos] --> US05[US-05 Protótipo das telas]
 ```
@@ -113,8 +114,9 @@ Formato: **Título** — Como [papel], quero [funcionalidade] para [benefício].
 | US-23 | Busca explicada | Como síndico, quero buscar em linguagem natural ("vazamentos abertos este mês") e ver os filtros que a IA entendeu para saber por que vieram aqueles resultados. | E6 | IA (explicabilidade) |
 | US-24 | Plano B sem IA | Como síndico, quero que o sistema continue funcionando se a IA falhar, usando a IA local ou salvando sem classificação, para não parar o atendimento. | E6 | IA (uso de dados e disponibilidade) |
 | US-25 | Enviar regimento | Como síndico, quero enviar o PDF do regimento interno para que o assistente responda com base nele. | E6 | IA, CRUD |
-| US-26 | Pagar o condomínio | Como morador, quero ver a taxa do mês e pagar por Pix ou boleto no portal para não precisar ir ao banco nem mandar comprovante. | E7 | **Negócio (pagamento)** |
-| US-27 | Gerar cobranças | Como síndico, quero gerar as cobranças mensais por apartamento e ver quem está em dia, para controlar a inadimplência. | E7 | Negócio, CRUD |
+| US-26 | Pagar o condomínio | Como morador, quero ver o que devo e pagar por Pix copia e cola no portal, avisando que paguei, para não precisar pedir dados bancários nem mandar comprovante. | E7 | **Negócio (pagamento)** |
+| US-27 | Gerar cobranças | Como síndico, quero gerar, editar e excluir as cobranças por apartamento, conferir os pagamentos e ver quem está em dia, para controlar a inadimplência. | E7 | Negócio, CRUD |
+| US-31 | Ocorrências parecidas (IA local) | Como morador, quero ser avisado quando o problema que estou relatando já foi registrado, para não abrir chamado repetido; como síndico, quero ver as possíveis duplicadas. A comparação usa só IA local, sem serviço online. | E6 | **IA (modelo local, uso de dados)** |
 | US-28 | Aplicativo mobile nativo | Como morador, quero um app na loja do celular para receber notificações push. | — | — |
 | US-29 | Integração com câmeras e portaria remota | Como síndico, quero ver as câmeras e liberar o portão pelo portal. | — | — |
 | US-30 | Envio de e-mail e WhatsApp | Como usuário, quero receber os avisos também por e-mail e WhatsApp. | — | — |
@@ -126,7 +128,7 @@ Formato: **Título** — Como [papel], quero [funcionalidade] para [benefício].
 | Prioridade | User Stories |
 |---|---|
 | **Must** (essenciais) | US-01 Login · US-02 Cadastro de morador · US-04 Contas de funcionários · US-05 Protótipo das telas · US-06 Registrar ocorrência · US-07 Acompanhar ocorrências · US-08 Gerir ocorrências · US-10 Classificação por IA · US-11 Solicitar reserva · US-12 Aprovar reservas · US-14 Comunicados · US-21 Assistente com fonte · US-24 Plano B sem IA · US-25 Enviar regimento |
-| **Should** (importantes, mas não críticas) | US-03 Recuperar senha · US-13 Cancelar reserva · US-16 Encomendas · US-17 Notificações · US-18 Passagem de turno · US-19 Atividades · US-20 Andamento · US-22 Resumo do dia verificado |
+| **Should** (importantes, mas não críticas) | US-03 Recuperar senha · US-13 Cancelar reserva · US-16 Encomendas · US-17 Notificações · US-18 Passagem de turno · US-19 Atividades · US-20 Andamento · US-22 Resumo do dia verificado · US-31 Ocorrências parecidas (IA local) |
 | **Could** (desejáveis) | US-09 Cancelar ocorrência · US-15 Rascunho de comunicado · US-23 Busca explicada · US-26 Pagar o condomínio · US-27 Gerar cobranças |
 | **Won't** (fora do escopo inicial) | US-28 App mobile nativo · US-29 Câmeras e portaria remota · US-30 E-mail e WhatsApp |
 
@@ -159,8 +161,9 @@ Formato: **Título** — Como [papel], quero [funcionalidade] para [benefício].
 | 23 | US-23 | Busca explicada | Could | Implementado |
 | 24 | US-15 | Rascunho de comunicado | Could | Implementado |
 | 25 | US-09 | Cancelar ocorrência | Could | Implementado |
-| 26 | US-27 | Gerar cobranças | Could | Próximo passo |
-| 27 | US-26 | Pagar o condomínio | Could | Próximo passo |
+| 26 | US-31 | Ocorrências parecidas (IA local) | Should | Implementado (Sprint 7) |
+| 27 | US-27 | Gerar cobranças | Could | Implementado (Sprint 7) |
+| 28 | US-26 | Pagar o condomínio | Could | Implementado (Sprint 7) |
 | — | US-28 · US-29 · US-30 | App nativo, câmeras, e-mail/WhatsApp | Won't | Fora da primeira versão |
 
 ---
@@ -173,13 +176,13 @@ Formato: **Título** — Como [papel], quero [funcionalidade] para [benefício].
 | R2 | A API de IA (Gemini) ficar fora do ar ou estourar a cota gratuita. | Técnico | **Médio** | IA local (Ollama) como reserva. Sem nenhuma IA, a ocorrência é salva sem classificação e o sistema segue funcionando (US-24). |
 | R3 | Vazamento de dados pessoais dos moradores (nome, apartamento, e-mail) ou envio de dados desnecessários para a IA. | Legal (LGPD) / dados | **Alto** | Senhas com hash, login com token JWT com validade, acesso por perfil, limite de tentativas de login. Para a IA vai só o texto necessário para a tarefa. Dados de teste fictícios no desenvolvimento. |
 | R4 | Moradores não aderirem e continuarem usando o grupo de WhatsApp. | Negócio | **Médio** | Cadastro em menos de um minuto, telas simples para o morador, avisos de encomenda e respostas só pelo portal, divulgação pelo síndico em assembleia. |
-| R5 | Pagamento online (área financeira) com fraude, cobrança duplicada ou falha na integração com o meio de pagamento. | Técnico / legal | **Alto** | Usar um gateway de pagamento certificado, primeiro em modo de testes (sandbox); não guardar dados de cartão; conciliar pagamentos pelo retorno do gateway; liberar só depois de testes com o síndico. |
+| R5 | Pagamento online (área financeira) com fraude, cobrança duplicada ou falha na integração com o meio de pagamento. | Técnico / legal | **Alto** | Pix direto para a chave do condomínio, com o código gerado no servidor (sem intermediário); o pagamento só é baixado depois que o síndico confere no extrato; nenhum dado bancário ou de cartão é guardado; cobrança única por apartamento + mês + descrição, para não duplicar; sem chave configurada, o sistema avisa que está em modo de demonstração. |
 
 ---
 
 ## 7. Modelagem do Banco de Dados
 
-Diagrama relacional de todo o sistema (PostgreSQL). As tabelas **COBRANCA** e **PAGAMENTO** são da área financeira (US-26 e US-27), prevista para a próxima etapa; as demais já existem no banco.
+Diagrama relacional de todo o sistema (PostgreSQL), igual ao [`schema.prisma`](../../backend/prisma/schema.prisma). As tabelas **COBRANCA** e **PAGAMENTO** (área financeira, US-26 e US-27) e o vetor da **OCORRENCIA** (US-31) entraram na Sprint 7.
 
 ![Modelo relacional](modelo-relacional.png)
 
@@ -210,6 +213,8 @@ erDiagram
     string resumo
     string status "aberta ... resolvida | cancelada"
     boolean classificada
+    bytes embedding "vetor da IA local, para achar parecidas"
+    string embeddingModelo
     datetime resolvidaEm
     datetime criadaEm
     datetime atualizadaEm
@@ -284,23 +289,30 @@ erDiagram
     bytes embedding "vetor para a busca da IA"
   }
   COBRANCA {
-    int id PK "prevista"
+    int id PK
     string apartamento
-    string competencia "mês/ano"
-    decimal valor
-    date vencimento
-    string status "aberta | paga | vencida"
+    string apartamentoChave "normalizado"
+    string competencia "AAAA-MM"
+    string descricao "taxa, multa, rateio"
+    int valorCentavos
+    datetime vencimento
+    string status "aberta | paga | cancelada"
+    datetime pagaEm
     int criadaPorId FK
+    datetime criadaEm
   }
   PAGAMENTO {
-    int id PK "previsto"
+    int id PK
     int cobrancaId FK
-    int usuarioId FK
-    string metodo "pix | boleto"
-    decimal valor
-    string idTransacaoGateway
-    string status "pendente | confirmado | falhou"
-    datetime pagoEm
+    int usuarioId FK "quem pagou"
+    string metodo "pix | dinheiro | transferencia"
+    int valorCentavos
+    string identificacao "ID da transação"
+    string status "informado | confirmado | recusado"
+    string motivoRecusa
+    int conferidoPorId FK
+    datetime conferidoEm
+    datetime criadoEm
   }
 
   USUARIO ||--o{ OCORRENCIA : "registra"
@@ -317,6 +329,7 @@ erDiagram
   USUARIO ||--o{ COBRANCA : "gera"
   COBRANCA ||--o{ PAGAMENTO : "quitada por"
   USUARIO ||--o{ PAGAMENTO : "paga"
+  USUARIO |o--o{ PAGAMENTO : "confere"
 ```
 
 </details>
@@ -327,4 +340,21 @@ erDiagram
 - **Ocorrência** tem duas ligações com Usuário: quem registrou (autor) e o funcionário responsável.
 - **Encomenda** e **Cobrança** se ligam ao apartamento por texto, não a um usuário, porque um apartamento pode ter mais de um morador, ou nenhum cadastrado ainda.
 - **Trecho do regimento** guarda o vetor (embedding) usado pela IA para achar os artigos mais parecidos com a pergunta.
+- **Ocorrência** guarda o vetor gerado pela IA local (bge-m3 no Ollama) para achar relatos parecidos; o campo `embeddingModelo` garante que só se comparam vetores do mesmo modelo.
+- **Pagamento** tem duas ligações com Usuário: quem pagou (morador) e quem conferiu (síndico). Valores em centavos (inteiro), para não haver erro de arredondamento.
 - Os valores fixos (status, categoria, urgência, perfil) são validados na API com Zod.
+
+---
+
+## 8. Rastreabilidade: user stories × issues do GitHub
+
+Cada funcionalidade tem uma issue **feature** com a história de usuário e os critérios de aceitação, e issues **task** com as atividades de desenvolvimento.
+
+| Sprint | Milestone | Features (história de usuário) | Tasks | User stories |
+|---|---|---|---|---|
+| Sprint 2 — Protótipos | [milestone 1](https://github.com/yanmartinss/projeto-aps/milestone/1) | [#1](https://github.com/yanmartinss/projeto-aps/issues/1) [#2](https://github.com/yanmartinss/projeto-aps/issues/2) [#3](https://github.com/yanmartinss/projeto-aps/issues/3) [#4](https://github.com/yanmartinss/projeto-aps/issues/4) [#5](https://github.com/yanmartinss/projeto-aps/issues/5) [#6](https://github.com/yanmartinss/projeto-aps/issues/6) [#7](https://github.com/yanmartinss/projeto-aps/issues/7) [#8](https://github.com/yanmartinss/projeto-aps/issues/8) [#9](https://github.com/yanmartinss/projeto-aps/issues/9) [#10](https://github.com/yanmartinss/projeto-aps/issues/10) [#11](https://github.com/yanmartinss/projeto-aps/issues/11) [#12](https://github.com/yanmartinss/projeto-aps/issues/12) [#13](https://github.com/yanmartinss/projeto-aps/issues/13) | — | US-05 |
+| Sprint 3 — Requisitos | [milestone 2](https://github.com/yanmartinss/projeto-aps/milestone/2) | [#14](https://github.com/yanmartinss/projeto-aps/issues/14) [#15](https://github.com/yanmartinss/projeto-aps/issues/15) [#16](https://github.com/yanmartinss/projeto-aps/issues/16) [#17](https://github.com/yanmartinss/projeto-aps/issues/17) [#18](https://github.com/yanmartinss/projeto-aps/issues/18) [#19](https://github.com/yanmartinss/projeto-aps/issues/19) [#20](https://github.com/yanmartinss/projeto-aps/issues/20) [#21](https://github.com/yanmartinss/projeto-aps/issues/21) | — | (este documento) |
+| Sprint 4 — Autenticação | [milestone 3](https://github.com/yanmartinss/projeto-aps/milestone/3) | [#22](https://github.com/yanmartinss/projeto-aps/issues/22) Cadastro e login | [#23](https://github.com/yanmartinss/projeto-aps/issues/23) [#24](https://github.com/yanmartinss/projeto-aps/issues/24) [#25](https://github.com/yanmartinss/projeto-aps/issues/25) [#26](https://github.com/yanmartinss/projeto-aps/issues/26) [#27](https://github.com/yanmartinss/projeto-aps/issues/27) | US-01, US-02, US-03 |
+| Sprint 5 — CRUDs relacionados | [milestone 4](https://github.com/yanmartinss/projeto-aps/milestone/4) | [#28](https://github.com/yanmartinss/projeto-aps/issues/28) Funcionários · [#29](https://github.com/yanmartinss/projeto-aps/issues/29) Atividades | [#30](https://github.com/yanmartinss/projeto-aps/issues/30) [#31](https://github.com/yanmartinss/projeto-aps/issues/31) [#32](https://github.com/yanmartinss/projeto-aps/issues/32) [#33](https://github.com/yanmartinss/projeto-aps/issues/33) | US-04, US-19, US-20 |
+| Sprint 6 — Funcionalidades de negócio | [milestone 5](https://github.com/yanmartinss/projeto-aps/milestone/5) | [#34](https://github.com/yanmartinss/projeto-aps/issues/34) Ocorrências · [#35](https://github.com/yanmartinss/projeto-aps/issues/35) Reservas · [#36](https://github.com/yanmartinss/projeto-aps/issues/36) Encomendas | [#37](https://github.com/yanmartinss/projeto-aps/issues/37) [#38](https://github.com/yanmartinss/projeto-aps/issues/38) [#39](https://github.com/yanmartinss/projeto-aps/issues/39) [#40](https://github.com/yanmartinss/projeto-aps/issues/40) [#41](https://github.com/yanmartinss/projeto-aps/issues/41) | US-06 a US-08, US-11 a US-13, US-16 |
+| Sprint 7 — IA local + financeiro | [milestone 6](https://github.com/yanmartinss/projeto-aps/milestone/6) | [#42](https://github.com/yanmartinss/projeto-aps/issues/42) Ocorrências parecidas (IA local) · [#43](https://github.com/yanmartinss/projeto-aps/issues/43) Área financeira | [#44](https://github.com/yanmartinss/projeto-aps/issues/44) [#45](https://github.com/yanmartinss/projeto-aps/issues/45) [#46](https://github.com/yanmartinss/projeto-aps/issues/46) [#47](https://github.com/yanmartinss/projeto-aps/issues/47) [#48](https://github.com/yanmartinss/projeto-aps/issues/48) [#49](https://github.com/yanmartinss/projeto-aps/issues/49) [#50](https://github.com/yanmartinss/projeto-aps/issues/50) | US-31, US-26, US-27 |
