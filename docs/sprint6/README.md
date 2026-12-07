@@ -1,6 +1,6 @@
-# Sprint 7 — IA local e área financeira
+# Sprint 6 — IA local e área financeira
 
-Milestone: [Sprint 7 — IA local + área financeira](https://github.com/yanmartinss/projeto-aps/milestone/6) · Features: [#42](https://github.com/yanmartinss/projeto-aps/issues/42) e [#43](https://github.com/yanmartinss/projeto-aps/issues/43)
+Milestone: [Sprint 6 — IA local + área financeira](https://github.com/yanmartinss/projeto-aps/milestone/6) · Features: [#42](https://github.com/yanmartinss/projeto-aps/issues/42) e [#43](https://github.com/yanmartinss/projeto-aps/issues/43)
 
 ## 1. Ocorrências parecidas com IA local (#42)
 

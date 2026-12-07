@@ -1,64 +1,74 @@
-# Roteiro do vídeo — Sprint 5: CRUDs relacionados (Funcionários × Atividades)
+# Roteiro do vídeo — Sprint 5: Modelagem relacional + funcionalidades de negócio
 
-Duração prevista: cerca de 5 minutos. Milestone: [Sprint 5](https://github.com/yanmartinss/projeto-aps/milestone/4) · Features [#28](https://github.com/yanmartinss/projeto-aps/issues/28) e [#29](https://github.com/yanmartinss/projeto-aps/issues/29) · Tasks #30 a #33.
+Duração prevista: cerca de 9 minutos (a entrega pede de 5 a 10). O vídeo precisa explicar **o modelo de dados, o código da implementação e as funcionalidades implementadas**.
+
+Milestone: [Sprint 5](https://github.com/yanmartinss/projeto-aps/milestone/5) · Features [#34 Gestão de ocorrências](https://github.com/yanmartinss/projeto-aps/issues/34), [#35 Reservas de áreas comuns](https://github.com/yanmartinss/projeto-aps/issues/35) e [#36 Encomendas da portaria](https://github.com/yanmartinss/projeto-aps/issues/36) · Tasks #37 a #41.
 
 ## Antes de gravar
 
 - Suba o banco com `docker compose up -d` e rode `npm run dev` na pasta `backend` e na pasta `frontend/projeto-aps-frontend`.
-- Deixe abertas três abas: a milestone 4 no GitHub, o `backend/prisma/schema.prisma` no editor e o sistema logado como síndico.
-- Tenha à mão o login de funcionário `carlos.portaria@demo.local` (senha `demo12345`) para a parte 6.
-- Faça uma passada sem gravar, para os dados ficarem limpos e não criar duplicatas na frente da câmera.
+- Deixe abertas as abas: a milestone 5 no GitHub, `docs/requisitos/modelo-relacional.png`, e no editor `backend/prisma/schema.prisma`, `backend/src/routes/ocorrencias.ts`, `backend/src/reservas/regras.ts` e `backend/src/routes/encomendas.ts`.
+- Logins de demonstração (senha `demo12345`): morador `ana.302@demo.local`, portaria `carlos.portaria@demo.local`, e a sua conta de síndico. Use uma janela anônima para ter dois perfis abertos ao mesmo tempo.
+- Faça uma passada sem gravar para escolher um dia livre de reserva e não criar dados repetidos na frente da câmera.
 
 ---
 
-## 1. Abertura (0:00–0:20)
+## 1. Abertura (0:00–0:30)
 
 - **Tela:** sistema na tela inicial.
-- **Fala:** "Olá, somos [integrantes], da turma [turma]. Nesta Sprint 5 fizemos o front e o back de dois CRUDs relacionados num banco relacional: os funcionários e as atividades da equipe. Cada atividade pertence a um funcionário."
+- **Fala:** "Olá, somos [integrantes], da turma [turma]. Nesta Sprint 5 fizemos a modelagem relacional de todo o projeto e o front e o back de três funcionalidades de negócio que usam os CRUDs e o banco: gestão de ocorrências, reservas de áreas comuns e encomendas da portaria."
 
-## 2. Planejamento no GitHub (0:20–1:00)
+## 2. Planejamento no GitHub (0:30–1:30)
 
-- **Tela:** milestone "Sprint 5 — CRUDs relacionados" (prazo 05/10/2026), depois as issues abertas uma a uma.
-- **Fala:** "Criamos a sprint como milestone, com o Sprint Goal na descrição. São duas issues de feature com história de usuário."
-- Abra a **#28** e leia a história: "Como síndico, quero cadastrar, listar, alterar e desativar as contas dos funcionários, para controlar quem acessa o sistema."
-- Abra a **#29**: "Como síndico, quero criar, editar e excluir atividades com prioridade e prazo, atribuídas a um funcionário…"
-- **Fala:** "Os critérios de aceitação cobrem o Create, Read, Update e Delete. As tarefas técnicas estão nas issues #30 a #33: modelo do banco, API de funcionários, API de atividades e telas."
+- **Tela:** milestone "Sprint 5 — Funcionalidades de negócio + modelagem relacional".
+- **Fala:** "Criamos a sprint no GitHub com o Sprint Goal na descrição. Cada funcionalidade tem uma issue de feature com a história de usuário."
+- Abra a **#34** e leia: "Como morador, quero registrar um problema do condomínio e acompanhar o andamento conversando com o síndico, para saber o que está sendo feito."
+- Passe rápido pela **#35** (reservas) e pela **#36** (encomendas), mostrando os critérios de aceitação.
+- **Fala:** "As atividades de desenvolvimento estão nas tasks #37 a #41: modelagem, API e telas de cada funcionalidade."
 - Mostre o [documento de requisitos](../requisitos/documento-de-requisitos.md), seção 8: "E atualizamos o documento de requisitos com o link de cada issue."
 
-## 3. Banco relacional (1:00–1:40)
+## 3. Modelo de dados (1:30–3:00)
 
-- **Tela:** `backend/prisma/schema.prisma`, nos models `Usuario` e `Tarefa`. Opcional: a imagem `docs/requisitos/modelo-relacional.png`.
-- **Fala:** "Usamos PostgreSQL com Prisma. O funcionário é um `Usuario` com perfil `funcionario`. A `Tarefa` tem duas chaves estrangeiras para `Usuario`: `funcionarioId`, quem executa, e `criadaPorId`, o síndico que criou. É um relacionamento um-para-muitos: um funcionário tem várias atividades."
+- **Tela:** `modelo-relacional.png`, depois `schema.prisma`.
+- **Fala:** "Este é o modelo relacional do projeto inteiro, em PostgreSQL com o Prisma. Toda entidade tem pelo menos três campos e se relaciona com outra."
+- **Usuário:** "Uma tabela só para os três perfis — morador, funcionário e síndico —, com o campo `perfil`."
+- **Ocorrência:** "Tem duas chaves estrangeiras para Usuário: o autor, quem registrou, e o responsável, o funcionário que recebeu a tarefa. E tem um para muitos com **ComentarioOcorrencia**, que é a conversa do chamado."
+- **AreaComum e Reserva:** "Uma área comum tem muitas reservas, e cada reserva pertence a um usuário. A reserva guarda início, fim e status."
+- **Encomenda:** "Ligada ao Usuário que registrou na portaria, e ao apartamento do morador."
+- **Fala:** "Os valores fixos, como status, categoria e urgência, são validados na API com o Zod antes de chegar no banco."
 
-## 4. CRUD 1: Funcionários (1:40–2:40)
+## 4. Código da implementação (3:00–5:00)
 
-- **Tela:** menu Administração → **Usuários**.
-- **Read:** "Aqui o síndico vê todos os usuários, com perfil, situação e data de criação."
-- **Create:** preencha "Nova conta de funcionário" (nome, e-mail e senha provisória) e clique em **Criar conta**. "A conta já aparece na lista."
-- **Update:** troque a senha provisória e mostre que a lista atualiza.
-- **Delete:** clique em **Desativar**. "A exclusão é lógica: desativar em vez de apagar, para não perder o histórico de atividades e ocorrências ligado a esse funcionário." Depois clique em **Reativar**.
-- **Fala:** "Só o síndico acessa essa tela, e o backend bloqueia qualquer outro perfil."
+- **Tela:** estrutura de pastas e depois cada arquivo.
+- **Fala:** "O front é React com Vite e conversa com uma API em Node com Express. A API usa o Prisma para acessar o PostgreSQL, e cada rota confere o perfil de quem está logado pelo token JWT."
+- **`routes/ocorrencias.ts`:** mostre o `POST /` ("cria a ocorrência e pede para a IA sugerir categoria, urgência e resumo; se a IA falhar, salva sem classificação"), o `PATCH /:id` ("o síndico muda status e delega para um funcionário") e o `POST /:id/comentarios` ("a conversa").
+- **`reservas/regras.ts`:** mostre o `validarReserva`: "Aqui ficam as regras de negócio: só a partir de amanhã, até três meses à frente, dentro do horário da área e sem duas reservas ativas da mesma área no mesmo dia." Mostre o `regras.test.ts`: "e essas regras têm testes automatizados."
+- **`routes/encomendas.ts`:** mostre o `POST /`, o `PATCH /:id/retirar` e o `DELETE /:id`. "O apartamento é normalizado — `304 B` e `304b` viram a mesma chave — para o aviso chegar ao morador certo."
 
-## 5. CRUD 2: Atividades (2:40–3:50)
+## 5. Funcionalidade 1 — Gestão de ocorrências (5:00–6:30)
 
-- **Tela:** menu **Atividades**.
-- **Create:** em "Nova atividade", preencha "O que precisa ser feito?", os detalhes, a prioridade alta, um prazo e escolha o funcionário recém-criado.
-- **Read:** use os filtros **Pendentes / Em andamento / Concluídas** e o filtro de funcionário. "O síndico vê todas e filtra por funcionário. É aqui que o relacionamento aparece."
-- **Update:** edite a atividade, trocando o prazo ou o responsável.
-- **Delete:** apague uma atividade e mostre o aviso "Atividade apagada."
-- **Prova do relacionamento:** desative o funcionário na tela Usuários, volte para Atividades e mostre que ele não aparece mais para receber atividades. "Não dá para atribuir atividade a um funcionário desativado ou inexistente; o backend valida isso."
+- **Morador (Ana):** em **Registrar ocorrência**, escreva um problema e envie. "A IA já sugere categoria e urgência." Mostre em **Minhas ocorrências**.
+- **Síndico:** abra **Ocorrências**. "O quadro mostra os chamados por status." Abra o chamado da Ana, mude o status para **Em análise**, delegue para um funcionário e escreva uma mensagem na conversa.
+- **Morador:** atualize **Minhas ocorrências** e mostre o novo status e a resposta do síndico.
 
-## 6. Visão do funcionário (3:50–4:30)
+## 6. Funcionalidade 2 — Reservas de áreas comuns (6:30–7:45)
 
-- **Tela:** clique em **Sair** e entre como `carlos.portaria@demo.local`. O menu mostra **Minhas atividades**.
-- **Fala:** "O funcionário só vê as atividades dele." Clique em **Iniciar**, escreva uma anotação e clique em **Confirmar conclusão**.
-- Volte a entrar como síndico: "O síndico vê o status atualizado e a anotação do funcionário."
+- **Morador:** em **Reservas**, escolha um espaço (Salão de festas, Churrasqueira ou Quadra) e uma data, e clique em **Pedir reserva**. "O sistema já diz na hora se o dia está livre."
+- Tente a mesma área em um dia já ocupado, ou para hoje, e mostre a mensagem de erro. "Essas são as regras que mostramos no código."
+- **Síndico:** em **Reservas**, mostre o calendário e clique em **Aprovar** (ou **Recusar** com motivo).
+- **Morador:** mostre a reserva aprovada.
 
-## 7. Fechamento (4:30–5:00)
+## 7. Funcionalidade 3 — Encomendas da portaria (7:45–8:45)
 
-- **Tela:** issues #28 a #33 fechadas no GitHub.
-- **Fala:** "Assim entregamos dois CRUDs completos, front e back, ligados pelo banco relacional, com as issues de feature e de tarefa no GitHub e o documento de requisitos atualizado. Obrigado!"
+- **Portaria (Carlos):** em **Encomendas**, use **Registrar encomenda que chegou** com o apartamento escrito como `302` e o que chegou.
+- **Morador (Ana):** mostre o aviso no sino e no Início, e a lista **Aguardando retirada**.
+- **Portaria:** clique em **Marcar como retirada**. Mostre que ela passa para **Retiradas** com a data.
+
+## 8. Fechamento (8:45–9:15)
+
+- **Tela:** issues #34 a #41 fechadas no GitHub.
+- **Fala:** "Com isso entregamos a modelagem relacional de todo o projeto e três funcionalidades de negócio completas, front e back, usando o banco e os CRUDs das sprints anteriores. Obrigado!"
 
 ---
 
-**Se precisar cortar tempo:** encurte a parte 3, que é só mostrar o código, e mantenha a prova do relacionamento na parte 5. É ela que mostra que os dois CRUDs são relacionados.
+**Se passar de 10 minutos:** encurte a parte 2 (só a #34 lida em voz alta) e a parte 7. Não corte a parte 3 (modelo de dados) nem a parte 4 (código): elas são exigidas na entrega.

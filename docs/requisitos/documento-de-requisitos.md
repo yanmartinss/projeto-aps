@@ -1,6 +1,6 @@
 # Documento de Requisitos Ágeis — Portal do Condomínio
 
-**Sprint 3** · Entregável oficial do projeto, base para protótipo, implementação e testes.
+**Sprint 2** · Entregável oficial do projeto, base para protótipo, implementação e testes.
 Sistema: Portal do Condomínio (Residencial Vista Verde) · Repositório: `projeto-aps`.
 
 **Sumário:** [1. Visão do Produto](#1-visão-do-produto) · [2. Personas](#2-personas) · [3. Estrutura de Requisitos](#3-estrutura-de-requisitos) · [4. User Stories](#4-user-stories) · [5. Product Backlog Prioritário](#5-product-backlog-prioritário-moscow) · [6. Análise de Riscos e Desafios](#6-análise-de-riscos-e-desafios) · [7. Modelagem do Banco](#7-modelagem-do-banco-de-dados) · [8. Rastreabilidade](#8-rastreabilidade-user-stories--issues-do-github)
@@ -24,7 +24,7 @@ Um portal web para moradores, funcionários e síndico de um condomínio residen
 | **Solução** | Um só sistema com uma tela para cada perfil, histórico de tudo e IA que faz o trabalho repetitivo: classificar chamados, resumir o dia, rascunhar avisos e responder dúvidas do regimento. |
 | **Benefício esperado** | Menos mensagens perdidas e respostas mais rápidas, transparência para o morador, passagem de turno sem informação perdida, menos trabalho manual para o síndico e pagamento do condomínio pelo próprio portal. |
 
-**Alcançável e relevante:** a pilha (React, Node.js, PostgreSQL, API do Gemini com Ollama de reserva) já foi validada nos protótipos da Sprint 2, e o problema foi levantado com base na rotina real de um condomínio.
+**Alcançável e relevante:** a pilha (React, Node.js, PostgreSQL, API do Gemini com Ollama de reserva) já foi validada nos protótipos da Sprint 1, e o problema foi levantado com base na rotina real de um condomínio.
 
 ---
 
@@ -136,7 +136,7 @@ Formato: **Título** — Como [papel], quero [funcionalidade] para [benefício].
 
 | # | ID | User Story | MoSCoW | Situação |
 |---|---|---|---|---|
-| 1 | US-05 | Protótipo das telas | Must | Feito (Sprint 2) |
+| 1 | US-05 | Protótipo das telas | Must | Feito (Sprint 1) |
 | 2 | US-01 | Login do usuário | Must | Implementado |
 | 3 | US-02 | Cadastro de morador | Must | Implementado |
 | 4 | US-04 | Contas de funcionários | Must | Implementado |
@@ -161,9 +161,9 @@ Formato: **Título** — Como [papel], quero [funcionalidade] para [benefício].
 | 23 | US-23 | Busca explicada | Could | Implementado |
 | 24 | US-15 | Rascunho de comunicado | Could | Implementado |
 | 25 | US-09 | Cancelar ocorrência | Could | Implementado |
-| 26 | US-31 | Ocorrências parecidas (IA local) | Should | Implementado (Sprint 7) |
-| 27 | US-27 | Gerar cobranças | Could | Implementado (Sprint 7) |
-| 28 | US-26 | Pagar o condomínio | Could | Implementado (Sprint 7) |
+| 26 | US-31 | Ocorrências parecidas (IA local) | Should | Implementado (Sprint 6) |
+| 27 | US-27 | Gerar cobranças | Could | Implementado (Sprint 6) |
+| 28 | US-26 | Pagar o condomínio | Could | Implementado (Sprint 6) |
 | — | US-28 · US-29 · US-30 | App nativo, câmeras, e-mail/WhatsApp | Won't | Fora da primeira versão |
 
 ---
@@ -182,7 +182,7 @@ Formato: **Título** — Como [papel], quero [funcionalidade] para [benefício].
 
 ## 7. Modelagem do Banco de Dados
 
-Diagrama relacional de todo o sistema (PostgreSQL), igual ao [`schema.prisma`](../../backend/prisma/schema.prisma). As tabelas **COBRANCA** e **PAGAMENTO** (área financeira, US-26 e US-27) e o vetor da **OCORRENCIA** (US-31) entraram na Sprint 7.
+Diagrama relacional de todo o sistema (PostgreSQL), igual ao [`schema.prisma`](../../backend/prisma/schema.prisma). As tabelas **COBRANCA** e **PAGAMENTO** (área financeira, US-26 e US-27) e o vetor da **OCORRENCIA** (US-31) entraram na Sprint 6.
 
 ![Modelo relacional](modelo-relacional.png)
 
@@ -352,9 +352,9 @@ Cada funcionalidade tem uma issue **feature** com a história de usuário e os c
 
 | Sprint | Milestone | Features (história de usuário) | Tasks | User stories |
 |---|---|---|---|---|
-| Sprint 2 — Protótipos | [milestone 1](https://github.com/yanmartinss/projeto-aps/milestone/1) | [#1](https://github.com/yanmartinss/projeto-aps/issues/1) [#2](https://github.com/yanmartinss/projeto-aps/issues/2) [#3](https://github.com/yanmartinss/projeto-aps/issues/3) [#4](https://github.com/yanmartinss/projeto-aps/issues/4) [#5](https://github.com/yanmartinss/projeto-aps/issues/5) [#6](https://github.com/yanmartinss/projeto-aps/issues/6) [#7](https://github.com/yanmartinss/projeto-aps/issues/7) [#8](https://github.com/yanmartinss/projeto-aps/issues/8) [#9](https://github.com/yanmartinss/projeto-aps/issues/9) [#10](https://github.com/yanmartinss/projeto-aps/issues/10) [#11](https://github.com/yanmartinss/projeto-aps/issues/11) [#12](https://github.com/yanmartinss/projeto-aps/issues/12) [#13](https://github.com/yanmartinss/projeto-aps/issues/13) | — | US-05 |
-| Sprint 3 — Requisitos | [milestone 2](https://github.com/yanmartinss/projeto-aps/milestone/2) | [#14](https://github.com/yanmartinss/projeto-aps/issues/14) [#15](https://github.com/yanmartinss/projeto-aps/issues/15) [#16](https://github.com/yanmartinss/projeto-aps/issues/16) [#17](https://github.com/yanmartinss/projeto-aps/issues/17) [#18](https://github.com/yanmartinss/projeto-aps/issues/18) [#19](https://github.com/yanmartinss/projeto-aps/issues/19) [#20](https://github.com/yanmartinss/projeto-aps/issues/20) [#21](https://github.com/yanmartinss/projeto-aps/issues/21) | — | (este documento) |
-| Sprint 4 — Autenticação | [milestone 3](https://github.com/yanmartinss/projeto-aps/milestone/3) | [#22](https://github.com/yanmartinss/projeto-aps/issues/22) Cadastro e login | [#23](https://github.com/yanmartinss/projeto-aps/issues/23) [#24](https://github.com/yanmartinss/projeto-aps/issues/24) [#25](https://github.com/yanmartinss/projeto-aps/issues/25) [#26](https://github.com/yanmartinss/projeto-aps/issues/26) [#27](https://github.com/yanmartinss/projeto-aps/issues/27) | US-01, US-02, US-03 |
-| Sprint 5 — CRUDs relacionados | [milestone 4](https://github.com/yanmartinss/projeto-aps/milestone/4) | [#28](https://github.com/yanmartinss/projeto-aps/issues/28) Funcionários · [#29](https://github.com/yanmartinss/projeto-aps/issues/29) Atividades | [#30](https://github.com/yanmartinss/projeto-aps/issues/30) [#31](https://github.com/yanmartinss/projeto-aps/issues/31) [#32](https://github.com/yanmartinss/projeto-aps/issues/32) [#33](https://github.com/yanmartinss/projeto-aps/issues/33) | US-04, US-19, US-20 |
-| Sprint 6 — Funcionalidades de negócio | [milestone 5](https://github.com/yanmartinss/projeto-aps/milestone/5) | [#34](https://github.com/yanmartinss/projeto-aps/issues/34) Ocorrências · [#35](https://github.com/yanmartinss/projeto-aps/issues/35) Reservas · [#36](https://github.com/yanmartinss/projeto-aps/issues/36) Encomendas | [#37](https://github.com/yanmartinss/projeto-aps/issues/37) [#38](https://github.com/yanmartinss/projeto-aps/issues/38) [#39](https://github.com/yanmartinss/projeto-aps/issues/39) [#40](https://github.com/yanmartinss/projeto-aps/issues/40) [#41](https://github.com/yanmartinss/projeto-aps/issues/41) | US-06 a US-08, US-11 a US-13, US-16 |
-| Sprint 7 — IA local + financeiro | [milestone 6](https://github.com/yanmartinss/projeto-aps/milestone/6) | [#42](https://github.com/yanmartinss/projeto-aps/issues/42) Ocorrências parecidas (IA local) · [#43](https://github.com/yanmartinss/projeto-aps/issues/43) Área financeira | [#44](https://github.com/yanmartinss/projeto-aps/issues/44) [#45](https://github.com/yanmartinss/projeto-aps/issues/45) [#46](https://github.com/yanmartinss/projeto-aps/issues/46) [#47](https://github.com/yanmartinss/projeto-aps/issues/47) [#48](https://github.com/yanmartinss/projeto-aps/issues/48) [#49](https://github.com/yanmartinss/projeto-aps/issues/49) [#50](https://github.com/yanmartinss/projeto-aps/issues/50) | US-31, US-26, US-27 |
+| Sprint 1 — Protótipos | [milestone 1](https://github.com/yanmartinss/projeto-aps/milestone/1) | [#1](https://github.com/yanmartinss/projeto-aps/issues/1) [#2](https://github.com/yanmartinss/projeto-aps/issues/2) [#3](https://github.com/yanmartinss/projeto-aps/issues/3) [#4](https://github.com/yanmartinss/projeto-aps/issues/4) [#5](https://github.com/yanmartinss/projeto-aps/issues/5) [#6](https://github.com/yanmartinss/projeto-aps/issues/6) [#7](https://github.com/yanmartinss/projeto-aps/issues/7) [#8](https://github.com/yanmartinss/projeto-aps/issues/8) [#9](https://github.com/yanmartinss/projeto-aps/issues/9) [#10](https://github.com/yanmartinss/projeto-aps/issues/10) [#11](https://github.com/yanmartinss/projeto-aps/issues/11) [#12](https://github.com/yanmartinss/projeto-aps/issues/12) [#13](https://github.com/yanmartinss/projeto-aps/issues/13) | — | US-05 |
+| Sprint 2 — Requisitos | [milestone 2](https://github.com/yanmartinss/projeto-aps/milestone/2) | [#14](https://github.com/yanmartinss/projeto-aps/issues/14) [#15](https://github.com/yanmartinss/projeto-aps/issues/15) [#16](https://github.com/yanmartinss/projeto-aps/issues/16) [#17](https://github.com/yanmartinss/projeto-aps/issues/17) [#18](https://github.com/yanmartinss/projeto-aps/issues/18) [#19](https://github.com/yanmartinss/projeto-aps/issues/19) [#20](https://github.com/yanmartinss/projeto-aps/issues/20) [#21](https://github.com/yanmartinss/projeto-aps/issues/21) | — | (este documento) |
+| Sprint 3 — Autenticação | [milestone 3](https://github.com/yanmartinss/projeto-aps/milestone/3) | [#22](https://github.com/yanmartinss/projeto-aps/issues/22) Cadastro e login | [#23](https://github.com/yanmartinss/projeto-aps/issues/23) [#24](https://github.com/yanmartinss/projeto-aps/issues/24) [#25](https://github.com/yanmartinss/projeto-aps/issues/25) [#26](https://github.com/yanmartinss/projeto-aps/issues/26) [#27](https://github.com/yanmartinss/projeto-aps/issues/27) | US-01, US-02, US-03 |
+| Sprint 4 — CRUDs relacionados | [milestone 4](https://github.com/yanmartinss/projeto-aps/milestone/4) | [#28](https://github.com/yanmartinss/projeto-aps/issues/28) Funcionários · [#29](https://github.com/yanmartinss/projeto-aps/issues/29) Atividades | [#30](https://github.com/yanmartinss/projeto-aps/issues/30) [#31](https://github.com/yanmartinss/projeto-aps/issues/31) [#32](https://github.com/yanmartinss/projeto-aps/issues/32) [#33](https://github.com/yanmartinss/projeto-aps/issues/33) | US-04, US-19, US-20 |
+| Sprint 5 — Funcionalidades de negócio | [milestone 5](https://github.com/yanmartinss/projeto-aps/milestone/5) | [#34](https://github.com/yanmartinss/projeto-aps/issues/34) Ocorrências · [#35](https://github.com/yanmartinss/projeto-aps/issues/35) Reservas · [#36](https://github.com/yanmartinss/projeto-aps/issues/36) Encomendas | [#37](https://github.com/yanmartinss/projeto-aps/issues/37) [#38](https://github.com/yanmartinss/projeto-aps/issues/38) [#39](https://github.com/yanmartinss/projeto-aps/issues/39) [#40](https://github.com/yanmartinss/projeto-aps/issues/40) [#41](https://github.com/yanmartinss/projeto-aps/issues/41) | US-06 a US-08, US-11 a US-13, US-16 |
+| Sprint 6 — IA local + financeiro | [milestone 6](https://github.com/yanmartinss/projeto-aps/milestone/6) | [#42](https://github.com/yanmartinss/projeto-aps/issues/42) Ocorrências parecidas (IA local) · [#43](https://github.com/yanmartinss/projeto-aps/issues/43) Área financeira | [#44](https://github.com/yanmartinss/projeto-aps/issues/44) [#45](https://github.com/yanmartinss/projeto-aps/issues/45) [#46](https://github.com/yanmartinss/projeto-aps/issues/46) [#47](https://github.com/yanmartinss/projeto-aps/issues/47) [#48](https://github.com/yanmartinss/projeto-aps/issues/48) [#49](https://github.com/yanmartinss/projeto-aps/issues/49) [#50](https://github.com/yanmartinss/projeto-aps/issues/50) | US-31, US-26, US-27 |

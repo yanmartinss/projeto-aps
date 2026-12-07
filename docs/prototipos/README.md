@@ -1,7 +1,7 @@
-# Protótipos de interface — Sprint 2
+# Protótipos de interface — Sprint 1
 
 Telas do **Portal do Condomínio** capturadas do sistema rodando com dados de demonstração.
-Versão em PDF: [prototipos-sprint2.pdf](prototipos-sprint2.pdf).
+Versão em PDF: [prototipos-sprint1.pdf](prototipos-sprint1.pdf).
 
 ## Fluxo de navegação
 

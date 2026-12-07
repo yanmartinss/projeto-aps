@@ -56,8 +56,8 @@ Entre com o e-mail e a senha do síndico que você colocou no `.env`. Para testa
 
 **Encomendas:** a portaria (funcionário ou síndico) registra a encomenda que chegou com o número do apartamento. O morador desse apartamento vê o aviso no sino e no Início, e a tela Encomendas lista o que está esperando e o que já foi retirado. A portaria marca como retirada quando o morador busca.
 
-## Protótipos (Sprint 2)
-Telas, fluxo de navegação e escolhas de design em [`docs/prototipos`](docs/prototipos/README.md) (também em [PDF](docs/prototipos/prototipos-sprint2.pdf)).
+## Protótipos (Sprint 1)
+Telas, fluxo de navegação e escolhas de design em [`docs/prototipos`](docs/prototipos/README.md) (também em [PDF](docs/prototipos/prototipos-sprint1.pdf)).
 
-## Requisitos (Sprint 3)
+## Requisitos (Sprint 2)
 Documento de Requisitos Ágeis (visão, personas, user stories, backlog MoSCoW, riscos e modelo do banco) em [`docs/requisitos`](docs/requisitos/documento-de-requisitos.md) (também em [PDF](docs/requisitos/documento-de-requisitos.pdf)).
