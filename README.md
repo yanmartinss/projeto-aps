@@ -45,7 +45,7 @@ Entre com o e-mail e a senha do síndico que você colocou no `.env`. Para testa
 **Aparência:** paleta e fontes ficam no bloco `:root` de `frontend/projeto-aps-frontend/src/tema.css`; o nome do condomínio vem de `VITE_CONDOMINIO_NOME`.
 
 ## Testes
-`cd backend && npm test` roda os testes das regras de reserva, das datas e da senha.
+`cd backend && npm test` roda os testes automatizados (reservas, datas, senha, busca e regras financeiras, entre outros).
 
 ## Observações
 - Tudo que o banco guarda fica no volume do Docker `projeto-aps_postgres_data`. Para recomeçar do zero: `docker compose rm -sf postgres && docker volume rm projeto-aps_postgres_data`.
@@ -55,6 +55,12 @@ Entre com o e-mail e a senha do síndico que você colocou no `.env`. Para testa
 **Reservas:** a reserva é do dia inteiro (8h às 22h), só a partir do dia seguinte e até 3 meses à frente. O morador escolhe a área e a data (dd/mm/aaaa); não há escolha de horário.
 
 **Encomendas:** a portaria (funcionário ou síndico) registra a encomenda que chegou com o número do apartamento. O morador desse apartamento vê o aviso no sino e no Início, e a tela Encomendas lista o que está esperando e o que já foi retirado. A portaria marca como retirada quando o morador busca.
+
+**Área financeira:** o síndico gera as cobranças do mês (ou avulsas), acompanha recebido e em aberto e confere os pagamentos. O morador vê o que deve, paga por Pix copia e cola e informa o pagamento. Configure `FINANCEIRO_CHAVE_PIX`, `FINANCEIRO_RECEBEDOR` e `FINANCEIRO_CIDADE` no `backend/.env`; sem chave, o código é só de demonstração.
+
+**Ocorrências parecidas (IA local):** antes de registrar, o sistema avisa se o problema já foi relatado. Usa sempre o modelo `bge-m3` no Ollama, sem serviço online (`docker compose up -d ollama` e `docker exec aps-ollama ollama pull bge-m3`).
+
+**Apresentação:** roteiro do projeto completo em [`docs/apresentacao`](docs/apresentacao/roteiro-projeto-completo.md).
 
 ## Protótipos (Sprint 1)
 Telas, fluxo de navegação e escolhas de design em [`docs/prototipos`](docs/prototipos/README.md) (também em [PDF](docs/prototipos/prototipos-sprint1.pdf)).
