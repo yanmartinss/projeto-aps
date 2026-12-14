@@ -8,3 +8,6 @@ node_modules
 *.db
 *.db-journal
 dist
+
+# arquivos enviados pelo sistema (ex.: PDF do regimento)
+/uploads

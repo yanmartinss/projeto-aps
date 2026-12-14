@@ -1,3 +1,5 @@
+import { mkdir, rename, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { extractText, getDocumentProxy } from "unpdf";
 import { prisma } from "../db.js";
 import { ErroHttp } from "../erros.js";
@@ -41,7 +43,21 @@ function embeddingFalhou(erro: unknown): never {
 }
 
 /** Lê, divide e indexa o PDF. Só mexe no banco depois que todos os embeddings foram gerados. */
+/** Pasta onde fica o PDF do regimento em uso (relativa à pasta backend, de onde o servidor é iniciado). */
+export const PASTA_REGIMENTO = path.resolve(process.env.REGIMENTO_PASTA ?? "uploads/regimento");
+export const ARQUIVO_REGIMENTO = path.join(PASTA_REGIMENTO, "regimento-atual.pdf");
+
+/** Guarda o PDF original. Grava num arquivo temporário e renomeia, para nunca deixar um PDF pela metade. */
+async function salvarPdf(buffer: Buffer) {
+  await mkdir(PASTA_REGIMENTO, { recursive: true });
+  const temporario = `${ARQUIVO_REGIMENTO}.tmp`;
+  await writeFile(temporario, buffer);
+  await rename(temporario, ARQUIVO_REGIMENTO);
+}
+
 export async function indexarDocumento(nome: string, buffer: Buffer) {
+  // Cópia feita antes da leitura: a biblioteca de PDF pode esvaziar o buffer que recebe.
+  const original = Buffer.from(buffer);
   const texto = await lerPdf(buffer);
   const trechos = dividirRegimento(texto);
   if (texto.replace(/\s/g, "").length < 200 || trechos.length === 0) {
@@ -56,7 +72,7 @@ export async function indexarDocumento(nome: string, buffer: Buffer) {
     embeddingFalhou(erro);
   }
 
-  return prisma.$transaction(async (tx) => {
+  const resultado = await prisma.$transaction(async (tx) => {
     await tx.trechoRegimento.deleteMany();
     await tx.documentoRegimento.deleteMany();
     const doc = await tx.documentoRegimento.create({ data: { nome, modeloEmbedding: modelo } });
@@ -72,6 +88,14 @@ export async function indexarDocumento(nome: string, buffer: Buffer) {
     return { id: doc.id, nome: doc.nome, nTrechos: trechos.length, modeloEmbedding: doc.modeloEmbedding };
     // O padrão do Prisma (5 s) estoura em regimentos grandes ou com a CPU ocupada pelo Ollama.
   }, { timeout: 60_000, maxWait: 15_000 });
+
+  // Só depois de o banco aceitar o novo regimento: se a indexação falhar, o PDF anterior continua lá.
+  try {
+    await salvarPdf(original);
+  } catch (erro) {
+    console.error("Regimento indexado, mas não consegui salvar o PDF:", erro instanceof Error ? erro.message : erro);
+  }
+  return resultado;
 }
 
 /** Refaz os vetores do documento com o modelo de embedding configurado agora. */

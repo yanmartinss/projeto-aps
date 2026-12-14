@@ -136,11 +136,11 @@ export function Entrar({
           modo === "entrar"
             ? await apiAuth.login(email.trim(), senha)
             : await apiAuth.cadastrar({
-                nome: nome.trim(),
-                email: email.trim(),
-                apartamento: apartamento.trim(),
-                senha,
-              });
+              nome: nome.trim(),
+              email: email.trim(),
+              apartamento: apartamento.trim(),
+              senha,
+            });
         guardarToken(r.token);
         aoEntrar(r.usuario);
       }
@@ -317,15 +317,7 @@ export function Entrar({
               {enviando ? "Aguarde…" : t.botao}
             </button>
 
-            {modo === "entrar" && (
-              <button
-                type="button"
-                className="login-link"
-                onClick={() => trocar("esqueci")}
-              >
-                Esqueci minha senha
-              </button>
-            )}
+
             {(modo === "esqueci" || modo === "redefinir") && (
               <button
                 type="button"
